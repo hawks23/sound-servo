@@ -1,6 +1,8 @@
 # Motor Music
 
-Inspired by Formula 1 engines playing music, our buildathon team turned two stepper motors into an instrument that plays Marshmello’s *Alone*. One motor buzzes the melody while the other plays the bass. An ATech ESP32-S3 board controls the pitch of each motor by changing how often it sends a step pulse.
+## Built for the ATech x SICK Buildathon
+
+I built Motor Music with three teammates at the ATech x SICK Buildathon. Inspired by videos of Formula 1 engines playing music, we turned two stepper motors into an instrument that plays Marshmello’s *Alone*. One motor buzzes the melody while the other plays the bass. An ATech ESP32-S3 board controls the pitch of each motor by changing how often it sends a step pulse.
 
 [Listen to the synthesized preview (WAV)](Alone%20-%20listen%20first.wav) · [Download the two-motor arrangement (MIDI)](Alone%20-%20two-motor%20demo.mid)
 
