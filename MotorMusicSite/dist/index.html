@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122121"><title>Motor Music · MIDI player</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+  <header><span class="brand"><i aria-hidden="true">▥</i> Motor Music</span><span id="board">USB disconnected</span></header>
+  <section class="intro"><h1>MIDI motor player</h1><p>Drop a song to play the melody on motor 1 and the bass on motor 2.</p><button id="connect">Connect board</button></section>
+  <section id="drop" aria-label="Upload a MIDI file">
+    <span class="fileicon" aria-hidden="true">♫</span>
+    <div><h2>Drop a MIDI file here</h2><p>.mid or .midi · Plays automatically when connected</p></div>
+    <button id="choose">Choose file</button><input id="file" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+  </section>
+  <section class="player" aria-label="Song player">
+    <h2 id="song">No song loaded</h2>
+    <div class="assignments">
+      <label>Motor 1 · Melody <select id="part" disabled><option>—</option></select></label>
+      <label>Motor 2 · Bass <select id="bass" disabled><option>—</option></select></label>
+    </div>
+    <div class="roll"><canvas id="roll" aria-label="Melody and bass piano roll"></canvas><div id="cursor"></div></div>
+    <div class="transport"><div><button id="play" disabled>Replay</button> <button id="stop" disabled>Stop</button></div><output id="time">0:00 / 0:00</output></div>
+  </section>
+  <p id="status" role="status">Ready to load a song.</p>
+  <details><summary>Board setup and part selection</summary><p>Upload the two-motor version of <b>MidiMotorPlayer.ino</b> with your ESP32-S3 settings. Close Arduino Serial Monitor, open this page in Chrome or Edge, and connect the board (COM9 on this laptop).</p><p>Motor 1 uses GPIO40 for STEP and GPIO41 for direction. Motor 2 uses GPIO1 for STEP and GPIO2 for direction.</p><p>Choose separate MIDI parts, or assign the same part to both motors to split chords into their highest and lowest notes. Single notes in a shared part go to melody. Choose Off to test a motor by itself. Each part shifts down by whole octaves when needed to stay within 440 pulses per second.</p></details>
+</main><script type="module" src="player.js"></script>
+</body></html>
